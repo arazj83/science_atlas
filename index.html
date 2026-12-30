@@ -48,7 +48,7 @@
       --radius-lg: 14px;
       --radius-pill: 999px;
       --font-sans: 'Vazirmatn', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-mono: 'JetBrains Mono', 'Vazirmatn', ui-monospace, monospace;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --header-h: 72px;
       color-scheme: light;
@@ -268,6 +268,13 @@
       border-radius: 10px;
       object-fit: cover;
       display: block;
+      transition: filter 0.25s var(--ease-out), border-color 0.25s var(--ease-out), background-color 0.25s var(--ease-out);
+    }
+    html[data-theme="dark"] .brand-logo {
+      background: transparent;
+      filter: invert(0.92) hue-rotate(180deg) brightness(1.08);
+      mix-blend-mode: screen;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .brand-text {
@@ -331,9 +338,33 @@
       color: var(--ink);
       transition: width 0.28s var(--ease-out), border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
     }
-    .search-input:focus {
+    .search-input:focus,
+    .search-input:focus-visible {
       width: 260px;
+      outline: none;
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    input[type="search"]::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+      border-radius: 50%;
+      background-color: var(--ink-muted);
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E");
+      -webkit-mask-size: 12px 12px;
+      mask-size: 12px 12px;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      transition: background-color 0.18s var(--ease-out);
+    }
+    input[type="search"]::-webkit-search-cancel-button:hover {
+      background-color: var(--accent);
     }
     .search-icon {
       position: absolute;
@@ -401,8 +432,10 @@
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      min-height: 40px;
       border: 1px solid var(--border);
       background: var(--bg-elevated);
       border-radius: var(--radius-pill);
@@ -607,6 +640,27 @@
       width: 100%;
       height: 100%;
     }
+    .hero-svg-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 1.5rem;
+    }
+    .hero-svg-fallback.visible {
+      display: grid;
+    }
+    .hero-svg-fallback svg {
+      width: min(82%, 340px);
+      height: auto;
+      animation: atomFloat 7s ease-in-out infinite;
+    }
+    .hero-svg-fallback .atom-accent { color: var(--accent); }
+    .hero-svg-fallback .atom-ink { color: var(--ink); }
+    @keyframes atomFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(4deg); }
+    }
     #hero3dCanvas {
       width: 100%;
       height: 100%;
@@ -695,9 +749,12 @@
       color: var(--ink);
       transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
     }
-    .field-input:focus {
+    .field-input:focus,
+    .field-input:focus-visible {
+      outline: none;
       border-color: var(--accent);
       background: var(--bg-elevated);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     .range-input {
@@ -1198,24 +1255,29 @@
       background: var(--accent-soft);
     }
 
+    .organ-list-panel {
+      grid-column: 1 / -1;
+      margin-top: 0.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
     .organ-quick-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-      gap: 0.45rem;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 0.5rem;
     }
     .organ-list-btn {
-      padding: 0.55rem 0.7rem;
+      padding: 0.6rem 0.85rem;
       border: 1px solid var(--border);
       background: var(--bg-elevated);
       border-radius: var(--radius-sm);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 500;
       text-align: right;
       cursor: pointer;
       transition: border-color 0.18s var(--ease-out), background-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      line-height: 1.4;
     }
     .organ-list-btn:hover { border-color: var(--ink); }
     .organ-list-btn.active {
@@ -1361,7 +1423,7 @@
 
     .forge-elements-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+      grid-template-columns: repeat(8, minmax(0, 1fr));
       gap: 0.45rem;
     }
     .forge-el-btn {
@@ -1394,8 +1456,8 @@
 
     .recipes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 0.5rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.55rem;
     }
     .recipe-card {
       padding: 0.7rem 0.8rem;
@@ -1508,7 +1570,8 @@
       border-radius: var(--radius-sm);
     }
     .spec-label { font-size: 0.7rem; color: var(--ink-muted); }
-    .spec-val { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .spec-val { font-family: 'JetBrains Mono', 'Vazirmatn', ui-monospace, monospace; font-size: 0.92rem; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; text-align: right; }
+    .spec-val.persian-val { font-family: 'Vazirmatn', system-ui, sans-serif; direction: rtl; }
 
     .compare-select-row {
       display: grid;
@@ -1531,6 +1594,16 @@
       font-size: 0.75rem;
       color: var(--ink-muted);
       font-weight: 600;
+    }
+    .compare-table td.mono {
+      font-family: 'JetBrains Mono', 'Vazirmatn', ui-monospace, monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .compare-table td.persian-val {
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      direction: rtl;
+      unicode-bidi: isolate;
     }
 
     /* Toast (aria-live) */
@@ -1593,6 +1666,9 @@
       .controls-bar {
         grid-template-columns: 1fr;
       }
+      .recipes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       .hero-stage {
         max-height: 420px;
         max-width: 420px;
@@ -1622,6 +1698,12 @@
       }
       .compare-select-row {
         grid-template-columns: 1fr;
+      }
+      .forge-elements-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .recipes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .brand-sub { display: none; }
       .editorial-section {
@@ -1742,11 +1824,30 @@
         </div>
 
         <div class="hero-stage" aria-label="مدل سه‌بعدی تعاملی ساختار اتم">
-          <div class="hero-canvas-wrap">
+          <div class="hero-canvas-wrap" id="heroCanvasWrap">
             <canvas id="hero3dCanvas" aria-hidden="true"></canvas>
+            <div id="heroSvgFallback" class="hero-svg-fallback" aria-hidden="true">
+              <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="atomGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <circle cx="160" cy="160" r="118" fill="url(#atomGlow)" class="atom-accent" />
+                <ellipse cx="160" cy="160" rx="116" ry="42" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.34" class="atom-ink" />
+                <ellipse cx="160" cy="160" rx="116" ry="42" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.34" transform="rotate(60 160 160)" class="atom-ink" />
+                <ellipse cx="160" cy="160" rx="116" ry="42" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.34" transform="rotate(120 160 160)" class="atom-ink" />
+                <circle cx="160" cy="160" r="24" fill="currentColor" class="atom-accent" />
+                <circle cx="152" cy="152" r="5" fill="#FFFFFF" fill-opacity="0.38" />
+                <circle cx="276" cy="160" r="6" fill="currentColor" class="atom-accent" />
+                <circle cx="102" cy="60" r="5.5" fill="currentColor" class="atom-ink" />
+                <circle cx="218" cy="260" r="5.5" fill="currentColor" class="atom-ink" />
+              </svg>
+            </div>
             <div class="hero-stage-caption">
-              <span>مدل تعاملی اتم · Three.js</span>
-              <span class="mono">PMREM / WEBGL</span>
+              <span id="heroStageLabel">مدل تعاملی اتم · Three.js</span>
+              <span id="heroStageTech" class="mono" dir="ltr">PMREM / WEBGL</span>
             </div>
           </div>
         </div>
@@ -1766,7 +1867,7 @@
           <span class="meta-stat-label">واکنش شیمیایی قابل ترکیب</span>
         </div>
         <div class="meta-stat">
-          <span class="meta-stat-num mono">0–6000K</span>
+          <span class="meta-stat-num mono" dir="ltr">0–6000K</span>
           <span class="meta-stat-label">دامنه دمای ذوب و جوش زنده</span>
         </div>
       </div>
@@ -1794,23 +1895,23 @@
           <div class="control-group">
             <div class="control-label-row">
               <label for="elSearch">جستجوی عنصر (نام، نماد یا عدد اتمی)</label>
-              <span id="elMatchCount" class="mono" style="font-size:0.75rem;color:var(--ink-muted);">118</span>
+              <span id="elMatchCount" class="mono" dir="rtl" style="font-size:0.75rem;color:var(--ink-muted);font-family:var(--font-sans);"><bdi dir="ltr" style="font-family:var(--font-mono);">118</bdi> عنصر</span>
             </div>
-            <input id="elSearch" type="search" class="field-input" placeholder="مثال: طلا، Fe، 79…" />
+            <input id="elSearch" type="search" class="field-input" dir="rtl" placeholder="مثال: طلا، ‎Fe‎ یا عدد ‎79‎…" />
           </div>
 
           <div class="control-group">
             <div class="control-label-row">
               <label for="tempSlider">شبیه‌ساز دما</label>
-              <span id="tempReadout" class="mono" style="color:var(--accent);font-weight:600;">298 K (25 °C)</span>
+              <span id="tempReadout" class="mono" dir="ltr" style="color:var(--accent);font-weight:600;">298 K (25 °C)</span>
             </div>
             <input id="tempSlider" type="range" min="0" max="6000" value="298" step="1" class="range-input" />
             <div class="temp-presets" role="group" aria-label="دماهای آماده">
-              <button type="button" class="pill-btn" data-temp="0">0 K</button>
-              <button type="button" class="pill-btn accent-active" data-temp="298">298 K · اتاق</button>
-              <button type="button" class="pill-btn" data-temp="1000">1000 K</button>
-              <button type="button" class="pill-btn" data-temp="3000">3000 K</button>
-              <button type="button" class="pill-btn" data-temp="6000">6000 K · خورشید</button>
+              <button type="button" class="pill-btn" data-temp="0"><bdi dir="ltr">0 K</bdi></button>
+              <button type="button" class="pill-btn accent-active" data-temp="298"><bdi dir="ltr">298 K</bdi> · اتاق</button>
+              <button type="button" class="pill-btn" data-temp="1000"><bdi dir="ltr">1000 K</bdi></button>
+              <button type="button" class="pill-btn" data-temp="3000"><bdi dir="ltr">3000 K</bdi></button>
+              <button type="button" class="pill-btn" data-temp="6000"><bdi dir="ltr">6000 K</bdi> · خورشید</button>
             </div>
           </div>
         </div>
@@ -1818,9 +1919,9 @@
         <div class="filter-strip" id="elFilters" role="group" aria-label="فیلتر دسته عناصر"></div>
 
         <div class="state-legend">
-          <span class="legend-item"><span class="legend-swatch solid" aria-hidden="true"></span> جامد (<span id="countSolid" class="mono">0</span>)</span>
-          <span class="legend-item"><span class="legend-swatch liquid" aria-hidden="true"></span> مایع (<span id="countLiquid" class="mono">0</span>)</span>
-          <span class="legend-item"><span class="legend-swatch gas" aria-hidden="true"></span> گاز (<span id="countGas" class="mono">0</span>)</span>
+          <span class="legend-item"><span class="legend-swatch solid" aria-hidden="true"></span><span>جامد (<span id="countSolid" class="mono" dir="ltr">0</span>)</span></span>
+          <span class="legend-item"><span class="legend-swatch liquid" aria-hidden="true"></span><span>مایع (<span id="countLiquid" class="mono" dir="ltr">0</span>)</span></span>
+          <span class="legend-item"><span class="legend-swatch gas" aria-hidden="true"></span><span>گاز (<span id="countGas" class="mono" dir="ltr">0</span>)</span></span>
           <button type="button" id="openCompareTopBtn" class="pill-btn" style="margin-right:auto;">مقایسه دو عنصر</button>
         </div>
 
@@ -1860,7 +1961,7 @@
                 <button type="button" class="mode-btn" data-view="xray">ایکس‌ری</button>
                 <button type="button" class="mode-btn" data-view="holo">هولوگرام</button>
               </div>
-              <button type="button" id="pinsToggleBtn" class="pill-btn active" aria-pressed="true">نمایش نقاط</button>
+              <button type="button" id="pinsToggleBtn" class="pill-btn active" aria-pressed="true">مخفی‌کردن نقاط</button>
             </div>
 
             <div id="anatomyViewport" class="anatomy-viewport">
@@ -1879,11 +1980,11 @@
             </div>
 
             <div id="organDetailCard" class="organ-detail-card" aria-live="polite"></div>
+          </div>
 
-            <div>
-              <div class="od-subhead">فهرست اندام‌ها</div>
-              <div id="organQuickList" class="organ-quick-list"></div>
-            </div>
+          <div class="organ-list-panel">
+            <div class="od-subhead">فهرست اندام‌ها (۲۴ اندام)</div>
+            <div id="organQuickList" class="organ-quick-list"></div>
           </div>
         </div>
       </div>
@@ -1918,7 +2019,7 @@
             <div class="control-group">
               <div class="control-label-row">
                 <label for="weightSlider">وزن بدن</label>
-                <span id="weightReadout" class="mono" style="color:var(--accent);font-weight:700;">70 kg</span>
+                <span id="weightReadout" class="mono" dir="ltr" style="color:var(--accent);font-weight:700;">70 kg</span>
               </div>
               <input id="weightSlider" type="range" min="30" max="150" value="70" step="1" class="range-input" />
             </div>
@@ -1946,7 +2047,7 @@
             <div class="panel-header">
               <h3 class="panel-title">کوره واکنش شیمیایی</h3>
               <div style="display:flex;align-items:center;gap:0.5rem;">
-                <span id="discoveredCount" class="panel-kicker mono">0 / 16</span>
+                <span id="discoveredCount" class="panel-kicker mono" dir="ltr">0 / 16</span>
                 <button type="button" id="resetForgeBtn" class="pill-btn" style="padding:0.25rem 0.65rem;font-size:0.7rem;" title="پاک کردن تاریخچه کشفیات ذخیره‌شده">بازنشانی کشفیات</button>
               </div>
             </div>
@@ -2021,12 +2122,12 @@
         <div>
           <p id="elModalDesc" style="font-size:0.9rem;color:var(--ink-secondary);line-height:1.85;"></p>
           <div class="spec-grid">
-            <div class="spec-item"><div class="spec-label">جرم اتمی</div><div id="elModalMass" class="spec-val">—</div></div>
-            <div class="spec-item"><div class="spec-label">وضعیت در دمای فعلی</div><div id="elModalState" class="spec-val">—</div></div>
-            <div class="spec-item"><div class="spec-label">نقطه ذوب</div><div id="elModalMelt" class="spec-val">—</div></div>
-            <div class="spec-item"><div class="spec-label">نقطه جوش</div><div id="elModalBoil" class="spec-val">—</div></div>
-            <div class="spec-item"><div class="spec-label">سال کشف</div><div id="elModalYear" class="spec-val">—</div></div>
-            <div class="spec-item"><div class="spec-label">آرایش لایه‌ها</div><div id="elModalShells" class="spec-val">—</div></div>
+            <div class="spec-item"><div class="spec-label">جرم اتمی</div><div id="elModalMass" class="spec-val" dir="ltr">—</div></div>
+            <div class="spec-item"><div class="spec-label">وضعیت در دمای فعلی</div><div id="elModalState" class="spec-val persian-val" dir="rtl">—</div></div>
+            <div class="spec-item"><div class="spec-label">نقطه ذوب</div><div id="elModalMelt" class="spec-val" dir="ltr">—</div></div>
+            <div class="spec-item"><div class="spec-label">نقطه جوش</div><div id="elModalBoil" class="spec-val" dir="ltr">—</div></div>
+            <div class="spec-item"><div class="spec-label">سال کشف</div><div id="elModalYear" class="spec-val persian-val" dir="rtl">—</div></div>
+            <div class="spec-item"><div class="spec-label">آرایش لایه‌ها</div><div id="elModalShells" class="spec-val" dir="ltr">—</div></div>
           </div>
           <button id="modalCompareBtn" type="button" class="btn-secondary" style="width:100%;height:42px;">مقایسه با عنصر دیگر</button>
         </div>
@@ -2400,7 +2501,7 @@
       { key:'C+O', els:['C','O'], formula:'CO₂', fa:'دی‌اکسید کربن', cat:'طبیعت و هوا', icon:'🫧', color:'#64748b', clue:'ستون فقرات حیات (C) + اکسیژن (O) = بازدم تو!', fact:'بازدم بدن انسان پر از CO₂ است و گیاهان از همین گاز برای فتوسنتز و تولید اکسیژن استفاده می‌کنند.' },
       { key:'Cl+H', els:['H','Cl'], formula:'HCl', fa:'اسید معده', cat:'بدن انسان', icon:'🧪', color:'#22c55e', clue:'هیدروژن + کلر = اسید فوق‌قوی درون معده!', fact:'معده تو این اسید قوی را تولید می‌کند تا غذا را هضم کرده و میکروب‌های ورودی را از بین ببرد!' },
       { key:'H+N', els:['N','H'], formula:'NH₃', fa:'آمونیاک', cat:'شیمی و کشاورزی', icon:'💨', color:'#a855f7', clue:'گاز اصلی هوا (N) + سبک‌ترین اتم (H)!', fact:'ترکیب کلیدی در ساخت کودهای کشاورزی، مواد شوینده و چرخه دفع پروتئین در بدن.' },
-      { key:'Fe+O', els:['Fe','O'], formula:'Fe₂O₃', fa:'زنگ آهن (خاک مریخ)', cat:'فضا و طبیعت', icon:'🟠', color:'#f97316', clue:'آهن + اکسیژن = راز رنگ قرمز سیاره مریخ!', fact:'وقتی آهن با اکسیژن واکنش می‌دهد نارنجی-قرمز می‌شود؛ دقیقاً همان ترکیبی که به سیاره مریخ رنگ قرمز داده!' },
+      { key:'Fe+O', els:['Fe','O'], formula:'Fe₂O₃', fa:'زنگ آهن (خاک مریخ)', cat:'فضا و طبیعت', icon:'🟠', color:'#f97316', clue:'آهن + اکسیژن = راز رنگ قرمز سیاره مریخ!', fact:'وقتی آهن با اکسیژن واکنش می‌دهد نارنجی-قرمز می‌شود؛ ددقیقاً همان ترکیبی که به سیاره مریخ رنگ قرمز داده!' },
       { key:'C+H', els:['C','H'], formula:'CH₄', fa:'گاز متان', cat:'انرژی و نجوم', icon:'🔥', color:'#f59e0b', clue:'کربن + هیدروژن = سوخت تمیز و اتمسفر تایتان!', fact:'ساده‌ترین هیدروکربن جهان و جزء اصلی گاز طبیعی که در خانه‌ها و اتمسفر قمر تایتان یافت می‌شود.' },
       { key:'Mg+O', els:['Mg','O'], formula:'MgO', fa:'منیزیم اکسید', cat:'واکنش نوری', icon:'✨', color:'#f8fafc', clue:'فلز آتش‌بازی (Mg) + اکسیژن = نور سفید خیره کننده!', fact:'سوزاندن منیزیم در اکسیژن نوری خیره کننده تولید می‌کند و این ترکیب در پزشکی ضداسید معده است.' },
       { key:'Ca+O', els:['Ca','O'], formula:'CaO', fa:'آهک زنده', cat:'ساخت‌وساز', icon:'🪨', color:'#cbd5e1', clue:'عنصر استخوان‌ها (Ca) + اکسیژن = سنگ آتشین!', fact:'با آب واکنش گرماده شدیدی می‌دهد و هزاران سال است در معماری و بناهای تاریخی کاربرد دارد.' },
@@ -2731,7 +2832,7 @@
         $('#countSolid').textContent = String(solid);
         $('#countLiquid').textContent = String(liquid);
         $('#countGas').textContent = String(gas);
-        $('#elMatchCount').textContent = `${matched}`;
+        $('#elMatchCount').innerHTML = `<bdi dir="ltr" style="font-family:var(--font-mono);">${matched}</bdi> عنصر`;
         const c = Math.round(STATE.tempK - 273.15);
         $('#tempReadout').textContent = `${STATE.tempK} K (${c} °C)`;
       }
@@ -2808,7 +2909,7 @@
           ctx.fill();
 
           ctx.fillStyle = isDark ? '#0A0B0D' : '#FFFFFF';
-          ctx.font = '700 26px "JetBrains Mono", monospace';
+          ctx.font = '700 26px "JetBrains Mono", "Vazirmatn", monospace';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(el.sym, cx, cy + 1);
@@ -2892,13 +2993,19 @@
           ['لایه‌های الکترونی', a.shells.join(' · '), b.shells.join(' · ')],
           ['سال کشف', a.year, b.year]
         ];
-        $('#compareTableBody').innerHTML = rows.map(r => `
+        const persianRows = new Set(['دسته‌بندی', 'وضعیت در دمای فعلی', 'سال کشف']);
+        $('#compareTableBody').innerHTML = rows.map(r => {
+          const isFa = persianRows.has(r[0]);
+          const cls = isFa ? 'persian-val' : 'mono';
+          const dirAttr = isFa ? 'dir="rtl"' : 'dir="ltr"';
+          return `
           <tr>
-            <td class="mono">${r[1]}</td>
+            <td class="${cls}" ${dirAttr}>${r[1]}</td>
             <td style="font-size:0.78rem;color:var(--ink-muted);">${r[0]}</td>
-            <td class="mono">${r[2]}</td>
+            <td class="${cls}" ${dirAttr}>${r[2]}</td>
           </tr>
-        `).join('');
+        `;
+        }).join('');
       }
 
       /* -------------------------------------------------------------------
@@ -2938,6 +3045,7 @@
           const btn = $('#pinsToggleBtn');
           btn.classList.toggle('active', STATE.pinsVisible);
           btn.setAttribute('aria-pressed', String(STATE.pinsVisible));
+          btn.textContent = STATE.pinsVisible ? 'مخفی‌کردن نقاط' : 'نمایش نقاط';
           $('#pinsLayer').classList.toggle('hidden', !STATE.pinsVisible);
         });
 
@@ -3196,15 +3304,19 @@
         });
       }
 
+      function isolateLatinParens(text) {
+        return String(text).replace(/\(([A-Za-z0-9+\-\s]+)\)/g, '<bdi dir="ltr">($1)</bdi>');
+      }
+
       function renderRecipes() {
         $('#discoveredCount').textContent = `${STATE.discovered.size} / ${RECIPES.length}`;
         $('#recipesGrid').innerHTML = RECIPES.map(r => {
           const ok = STATE.discovered.has(r.key);
           return `
             <div class="recipe-card ${ok ? 'discovered' : ''}">
-              <span class="rc-formula">${ok ? `${r.icon} ${r.formula}` : '???'}</span>
-              <span class="rc-name">${ok ? r.fa : r.els.join(' + ')}</span>
-              <span class="rc-clue">${ok ? r.cat : r.clue}</span>
+              <span class="rc-formula" dir="ltr">${ok ? `${r.icon} ${r.formula}` : '???'}</span>
+              <span class="rc-name"${ok ? '' : ' dir="ltr"'}>${ok ? r.fa : r.els.join(' + ')}</span>
+              <span class="rc-clue" dir="rtl">${ok ? r.cat : isolateLatinParens(r.clue)}</span>
             </div>
           `;
         }).join('');
@@ -3271,9 +3383,35 @@
       /* -------------------------------------------------------------------
          THREE.JS 3D HERO SCULPTURE + PMREMGenerator LIGHTING (Rules 6 & 7)
          ------------------------------------------------------------------- */
+      function showHeroSvgFallback() {
+        const canvas = $('#hero3dCanvas');
+        const fallback = $('#heroSvgFallback');
+        const label = $('#heroStageLabel');
+        const tech = $('#heroStageTech');
+        if (canvas) canvas.style.display = 'none';
+        if (fallback) fallback.classList.add('visible');
+        if (label) label.textContent = 'مدل گرافیکی اتم';
+        if (tech) tech.textContent = 'SVG VECTOR';
+      }
+
       function initThreeHero() {
         const canvas = $('#hero3dCanvas');
-        if (!canvas || !window.THREE) return;
+        if (!canvas || !window.THREE) {
+          showHeroSvgFallback();
+          return;
+        }
+
+        try {
+          const testCanvas = document.createElement('canvas');
+          const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl');
+          if (!gl) {
+            showHeroSvgFallback();
+            return;
+          }
+        } catch (_) {
+          showHeroSvgFallback();
+          return;
+        }
 
         const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
 
@@ -3281,6 +3419,7 @@
         try {
           renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, alpha: true, powerPreference: isMobile ? 'default' : 'high-performance' });
         } catch (_) {
+          showHeroSvgFallback();
           return;
         }
 
